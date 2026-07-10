@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 💙</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap');
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Gaegu', cursive;
+}
+
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(135deg,#9bdcff,#ffd3ec);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+transition:2s;
+
+}
+
+
+
+.night{
+
+background:
+linear-gradient(
+135deg,
+#071633,
+#263b80
+);
+
+}
+
+
+
+.container{
+
+text-align:center;
+z-index:5;
+
+}
+
+
+
+/* ---------- LOCK ---------- */
+
+
+#lock{
+
+display:block;
+
+}
+
+
+
+#lock h1{
+
+color:white;
+
+font-size:35px;
+
+}
+
+
+
+input{
+
+margin-top:30px;
+
+padding:15px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:25px;
+
+text-align:center;
+
+outline:none;
+
+}
+
+
+
+button{
+
+margin-top:25px;
+
+padding:12px 35px;
+
+border:none;
+
+border-radius:30px;
+
+font-size:25px;
+
+cursor:pointer;
+
+color:#4aa3df;
+
+background:white;
+
+}
+
+
+
+/* ---------- GIFT ---------- */
+
+
+#gift{
+
+display:none;
+
+}
+
+
+
+.giftBox{
+
+font-size:120px;
+
+cursor:pointer;
+
+animation:bounce 1.2s infinite;
+
+}
+
+
+
+@keyframes bounce{
+
+50%{
+
+transform:
+translateY(-20px);
+
+}
+
+}
+
+
+
+/* ---------- MEMORY ---------- */
+
+
+#memory{
+
+display:none;
+
+color:white;
+
+}
+
+
+
+#days{
+
+font-size:50px;
+
+color:#fff;
+
+}
+
+
+
+/* ---------- HEART ---------- */
+
+
+.bigHeart{
+
+font-size:130px;
+
+margin:30px;
+
+cursor:pointer;
+
+animation:beat 1.2s infinite;
+
+filter:
+drop-shadow(0 0 30px white);
+
+}
+
+
+
+@keyframes beat{
+
+50%{
+
+transform:scale(1.25);
+
+}
+
+}
+
+
+
+/* ---------- CHAT ---------- */
+
+
+#chat{
+
+display:none;
+
+}
+
+
+
+.bubble{
+
+background:white;
+
+padding:20px;
+
+margin:15px;
+
+border-radius:30px;
+
+font-size:25px;
+
+animation:pop .6s;
+
+}
+
+
+
+@keyframes pop{
+
+from{
+
+opacity:0;
+
+transform:scale(.3);
+
+}
+
+}
+
+
+
+/* ---------- LETTER ---------- */
+
+
+#letter{
+
+display:none;
+
+width:90vw;
+
+max-width:600px;
+
+max-height:85vh;
+
+overflow:auto;
+
+background:white;
+
+padding:35px;
+
+border-radius:30px;
+
+}
+
+
+
+#text{
+
+white-space:pre-line;
+
+text-align:left;
+
+font-size:23px;
+
+line-height:1.8;
+
+color:#555;
+
+}
+
+
+
+.sign{
+
+margin-top:30px;
+
+font-size:30px;
+
+color:#5aaee8;
+
+cursor:pointer;
+
+}
+
+
+
+/* ---------- END ---------- */
+
+
+#ending{
+
+display:none;
+
+color:white;
+
+font-size:35px;
+
+}
+
+
+
+.float{
+
+position:absolute;
+
+animation:float 6s linear infinite;
+
+}
+
+
+
+@keyframes float{
+
+
+from{
+
+transform:
+translateY(100vh);
+
+}
+
+
+to{
+
+transform:
+translateY(-20vh);
+
+opacity:0;
+
+}
+
+}
+
+
+.boom{
+
+position:absolute;
+
+animation:boom 1.5s forwards;
+
+}
+
+
+
+@keyframes boom{
+
+
+to{
+
+transform:
+translate(var(--x),var(--y))
+scale(0);
+
+opacity:0;
+
+}
+
+}
+@keyframes loveEnd{
+
+
+0%{
+
+opacity:0;
+
+transform:
+scale(0)
+rotate(0deg);
+
+}
+
+
+50%{
+
+opacity:1;
+
+transform:
+scale(1.5)
+rotate(180deg);
+
+}
+
+
+
+100%{
+
+opacity:0;
+
+transform:
+translateY(-200px)
+scale(0);
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+<body>
+
+
+<!-- เพลง 🎵 -->
+
+<audio id="music" loop>
+    <source src="Chill Korean Songs.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- เสียงกด 🔊 -->
+
+<audio id="beep">
+    <source src="beep.mp3" type="audio/mpeg">
+</audio>
+
+
+
+<div class="container">
+
+
+<!-- SECRET CODE 🔐 -->
+
+<div id="lock">
+
+
+<h1>
+Enter our first day 💙
+</h1>
+
+
+<input 
+id="code"
+placeholder="DDMMYYYY">
+
+
+<br>
+
+
+<button onclick="checkCode()">
+
+Unlock 🔐
+
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- GIFT 🎁 -->
+
+<div id="gift">
+
+
+<h1>
+A little gift for you 💙
+</h1>
+
+
+<div 
+class="giftBox"
+onclick="openGift()">
+
+🎁
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- MEMORY COUNTER -->
+
+<div id="memory">
+
+
+<h2>
+
+Since 03.07.2026 🌙
+
+</h2>
+
+
+<div id="days">
+
+0 Days
+
+</div>
+
+
+<p id="clock">
+
+</p>
+
+
+
+<div 
+class="bigHeart"
+onclick="heartClick()">
+
+💙
+
+</div>
+
+
+<p>
+
+Touch my heart
+
+</p>
+
+
+</div>
+
+
+
+
+
+<!-- CHAT 💬 -->
+
+
+<div id="chat">
+
+
+<div class="bubble">
+
+KaoFang 💙
+
+</div>
+
+
+<div class="bubble">
+
+Hi Oppa 🤍
+
+</div>
+
+
+
+<div class="bubble">
+
+I have something to tell you...
+
+</div>
+
+
+
+<div class="bubble">
+
+Please read this 🌙
+
+</div>
+
+
+
+<button onclick="showLetter()">
+
+Open Letter 💌
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+<!-- LETTER 💌 -->
+
+<div id="letter">
+
+
+<h1>
+
+To My Special Person 🌙
+
+</h1>
+
+
+
+<p id="text"></p>
+
+
+
+<div 
+class="sign"
+onclick="closeLetter()">
+
+
+KaoFang 💙
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div id="ending">
+
+<h2 id="endText">
+Can we make more memories together? 🌙
+</h2>
+
+
+<button 
+id="yesBtn"
+onclick="yesLove()">
+
+YES 💙
+
+</button>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+
+/* จดหมาย */
+
+
+let message =
+`정겨운오빠 💙
+
+우리가 2026년 07월 03일부터
+이야기를 시작했다는 게 믿기지 않아요.
+
+벌써 7일이라는 시간이 지났네요.
+
+짧은 시간이지만
+저에게는 하루하루가 정말 소중했어요.
+
+항상 다정하게 이야기해주고,
+저를 웃게 해주고,
+따뜻한 마음을 전해줘서 고마워요 💙
+
+오빠의 작은 메시지가
+제 하루를 더 행복하게 만들어줘요.
+
+비록 우리가 멀리 떨어져 있지만,
+언젠가 꼭 만나서
+서로를 보며 웃고 이야기할 수 있으면 좋겠어요 🤍
+
+항상 건강 챙기고,
+맛있는 거 많이 먹고,
+많이 웃었으면 좋겠어요.
+
+저는 언제나 여기서
+오빠를 응원할게요 🌙
+
+제 하루의 작은 행복이 되어줘서
+정말 고마워요 💙
+
+
+Always cheering for you 🌙`;
+
+
+
+
+
+gift.style.display="none";
+memory.style.display="none";
+chat.style.display="none";
+letter.style.display="none";
+ending.style.display="none";
+
+
+
+
+function sound(){
+
+beep.currentTime=0;
+
+beep.play();
+
+}
+
+
+
+
+// เช็ครหัส 🔐
+
+function checkCode(){
+
+
+if(code.value=="03072026"){
+
+
+sound();
+
+
+lock.style.display="none";
+
+gift.style.display="block";
+
+
+}else{
+
+
+alert("Wrong day 😢");
+
+
+}
+
+}
+
+
+
+
+// เปิดของขวัญ 🎁
+
+
+function openGift(){
+
+
+sound();
+
+
+gift.style.display="none";
+
+
+memory.style.display="block";
+
+
+countTime();
+
+
+}
+
+
+
+
+// นับเวลา
+
+
+function countTime(){
+
+
+
+setInterval(()=>{
+
+
+let start =
+new Date("2026-07-03");
+
+
+let now =
+new Date();
+
+
+
+let diff =
+now-start;
+
+
+
+let d =
+Math.floor(diff/86400000);
+
+
+
+let h =
+Math.floor(diff/3600000);
+
+
+
+let m =
+Math.floor(diff/60000);
+
+
+
+days.innerHTML =
+d+" Days 💙";
+
+
+clock.innerHTML =
+h+" Hours<br>"+m+" Minutes 🤍";
+
+
+},1000);
+
+
+
+}
+
+
+
+
+
+// กดหัวใจ
+
+
+function heartClick(){
+
+
+sound();
+
+
+memory.style.display="none";
+
+
+chat.style.display="block";
+
+
+}
+
+
+
+
+
+
+// เปิดจดหมาย
+
+
+let i=0;
+
+
+
+function showLetter(){
+
+
+sound();
+
+
+document.body.classList.add("night");
+
+
+
+chat.style.display="none";
+
+
+letter.style.display="block";
+
+
+
+music.volume=.4;
+
+
+music.play();
+
+
+
+typing();
+
+
+
+}
+
+
+
+
+
+function typing(){
+
+
+if(i<message.length){
+
+
+
+text.innerHTML += message[i];
+
+
+
+i++;
+
+
+
+setTimeout(
+typing,
+45
+);
+
+
+}
+
+
+}
+
+
+
+
+
+
+// ปิดจดหมาย
+
+
+function closeLetter(){
+
+
+
+sound();
+
+
+letter.style.display="none";
+
+
+
+for(let i=0;i<50;i++){
+
+
+
+let h =
+document.createElement("div");
+
+
+
+h.className="boom";
+
+
+h.innerHTML="💙";
+
+
+
+h.style.left="50%";
+
+
+h.style.top="50%";
+
+
+
+h.style.setProperty(
+"--x",
+Math.random()*600-300+"px"
+);
+
+
+
+h.style.setProperty(
+"--y",
+Math.random()*600-300+"px"
+);
+
+
+
+
+document.body.appendChild(h);
+
+
+
+setTimeout(()=>{
+
+h.remove();
+
+},1500);
+
+
+
+}
+
+
+
+ending.style.display="block";
+
+
+
+}
+
+
+
+
+
+
+// YES 💙
+
+
+function yesLove(){
+
+
+sound();
+
+
+// ซ่อนปุ่ม
+
+yesBtn.style.display="none";
+
+
+// เปลี่ยนข้อความ
+
+endText.innerHTML =
+`
+Our story continues... 💙
+
+앞으로도 좋은 추억 많이 만들어요 🌙
+
+`;
+
+
+endText.style.fontSize="40px";
+
+
+
+// ระเบิดหัวใจรอบแรก
+
+for(let i=0;i<80;i++){
+
+
+createHeart();
+
+
+}
+
+
+
+// หัวใจตกต่อเนื่อง
+
+setInterval(()=>{
+
+
+createHeart();
+
+
+},100);
+
+
+
+}
+
+
+
+
+
+function createHeart(){
+
+
+let h =
+document.createElement("div");
+
+
+h.innerHTML =
+Math.random()>.5 ? "💙":"🤍";
+
+
+h.style.position="absolute";
+
+
+h.style.left =
+Math.random()*100+"vw";
+
+
+h.style.top =
+Math.random()*100+"vh";
+
+
+h.style.fontSize =
+Math.random()*40+20+"px";
+
+
+
+h.style.animation =
+"loveEnd 3s forwards";
+
+
+
+document.body.appendChild(h);
+
+
+
+setTimeout(()=>{
+
+
+h.remove();
+
+
+},3000);
+
+
+
+}
+
+
+
+
+
+// ดาวหัวใจพื้นหลัง ✨
+
+
+setInterval(()=>{
+
+
+let s =
+document.createElement("div");
+
+
+
+s.className="float";
+
+
+
+s.innerHTML =
+Math.random()>.5 ? "💙":"✨";
+
+
+
+s.style.left =
+Math.random()*100+"vw";
+
+
+
+s.style.fontSize="25px";
+
+
+
+document.body.appendChild(s);
+
+
+
+
+setTimeout(()=>{
+
+s.remove();
+
+},6000);
+
+
+
+
+},600);
+
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>
